@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gi e Gui</title>
+<meta name="description" content="Gi e Gui.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💛</text></svg>">
+<style>
+:root{--bg:#2a2ad4;--ink:#fff3b0;--pop:#ff8fb1;--deep:#14146e}
+@media (prefers-color-scheme:dark){:root{--bg:#14146e;--ink:#fff3b0;--pop:#ff8fb1;--deep:#0b0b45}}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;display:flex;flex-direction:column;overflow-x:hidden}
+main{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:2rem 1rem;gap:1.5rem}
+h1{font-family:"Arial Black","Impact",sans-serif;font-weight:900;line-height:.85;letter-spacing:-.04em;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:.15em;font-size:clamp(4.5rem,22vw,16rem)}
+h1 .e{font-size:.45em;color:var(--pop);transform:rotate(-8deg);display:inline-block}
+.name{cursor:pointer;display:inline-block;background:none;border:0;color:inherit;font:inherit;letter-spacing:inherit;padding:0;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.name:hover,.name:focus-visible{transform:translateY(-.06em) rotate(-3deg)}
+.name:focus-visible{outline:4px solid var(--pop);outline-offset:6px;border-radius:12px}
+.name.pop{animation:pop .5s}
+@keyframes pop{40%{transform:scale(1.15) rotate(4deg)}}
+#msg{min-height:2.4em;font-size:clamp(1.1rem,3.2vw,1.6rem);text-align:center;max-width:32ch}
+footer{padding:1rem;text-align:center;font-size:.9rem;opacity:.75}
+.heart{position:fixed;pointer-events:none;font-size:2rem;animation:up 1.4s ease-out forwards}
+@keyframes up{to{transform:translateY(-40vh) scale(1.4);opacity:0}}
+@media (prefers-reduced-motion:reduce){.name,.name.pop,.heart{animation:none;transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <h1>
+    <button class="name" data-who="Gi">Gi</button>
+    <span class="e">e</span>
+    <button class="name" data-who="Gui">Gui</button>
+  </h1>
+  <p id="msg" aria-live="polite">Toque num nome.</p>
+</main>
+<footer>Feito para Gi e Gui</footer>
+<script>
+const msgs={
+  Gi:["Oi, Gi!","A Gi chegou.","Gi: sempre com a ideia certa."],
+  Gui:["Oi, Gui!","O Gui chegou.","Gui: sempre pronto pra aventura."]
+};
+const idx={Gi:0,Gui:0};
+const msg=document.getElementById("msg");
+document.querySelectorAll(".name").forEach(b=>{
+  b.addEventListener("click",e=>{
+    const w=b.dataset.who, list=msgs[w];
+    msg.textContent=list[idx[w]++%list.length];
+    b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop");
+    const h=document.createElement("span");
+    h.className="heart";h.textContent="💛";
+    h.style.left=(e.clientX||innerWidth/2)+"px";h.style.top=(e.clientY||innerHeight/2)+"px";
+    document.body.appendChild(h);setTimeout(()=>h.remove(),1400);
+  });
+});
+</script>
+</body>
+</html>
