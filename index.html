@@ -79,7 +79,7 @@ function schedule(){
   setTimeout(()=>{render();schedule()},next-t);
 }
 // Texto de cada dia (os dias sem texto próprio usam "Gui ama Gi"). Dia 1 = 04/12/2026.
-const EVENTS={1:"Gui e Gi começam a namorar",5:"Gui conversa com o pai de Gi e ama Gi"};
+const EVENTS={1:"Gui e Gi começam a namorar",3:"Gui conversa com o pai de Gi e ama Gi"};
 const pad=n=>String(n).padStart(2,"0");
 function fmt(i){const d=new Date(2026,11,4+i-1);return pad(d.getDate())+"/"+pad(d.getMonth()+1)+"/"+d.getFullYear()}
 function buildBands(){
