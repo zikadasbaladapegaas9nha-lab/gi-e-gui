@@ -107,13 +107,22 @@ const photos=[
   ["p07","Os dois de cabeça colada"],
   ["p08","Sorriso largo com um buquê de rosas vermelhas"],
   ["p09","Espiando por trás de um buquê de rosas"],
-  ["p10","Rosas vermelhas e um olhar tímido"]
+  ["p10","Rosas vermelhas e um olhar tímido"],
+  ["p11","O casal numa varanda à noite, com a cidade ao fundo"],
+  ["p12","Selfie do casal bem juntinhos"],
+  ["p13","Selfie no espelho do elevador, o casal abraçado"],
+  ["p14","Selfie do casal sorrindo, com a parede azul ao fundo"],
+  ["p15","O casal abraçado em frente ao espelho"],
+  ["p16","Beijo em frente ao espelho"],
+  ["p17","O casal deitado, de pertinho, fazendo careta"],
+  ["p18","Selfie no espelho do elevador, com um joinha"]
 ];
+const DIMS={"p02": [1100, 825], "p11": [1100, 825], "p12": [825, 1100], "p13": [825, 1100], "p14": [825, 1100], "p15": [825, 1100], "p16": [825, 1100], "p17": [825, 1100], "p18": [825, 1100]};
 const g=document.getElementById("gallery"),dlg=document.getElementById("dlg"),big=document.getElementById("big");
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.1});
 photos.forEach(([f,alt])=>{
   const fig=document.createElement("figure"),b=document.createElement("button"),im=document.createElement("img");
-  im.src="photos/"+f+".jpg";im.alt=alt;im.loading="lazy";im.width=f==="p02"?1100:825;im.height=f==="p02"?825:1100;
+  im.src="photos/"+f+".jpg";im.alt=alt;im.loading="lazy";const d=DIMS[f]||[825,1100];im.width=d[0];im.height=d[1];
   b.type="button";b.setAttribute("aria-label","Ampliar foto");
   b.onclick=()=>{big.src=im.src;big.alt=alt;dlg.showModal()};
   b.appendChild(im);fig.appendChild(b);g.appendChild(fig);io.observe(fig);
