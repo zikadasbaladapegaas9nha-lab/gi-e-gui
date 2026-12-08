@@ -43,11 +43,20 @@ dialog::backdrop{background:rgba(20,0,8,.88)}
 dialog img{max-width:94vw;max-height:90vh;border-radius:14px;display:block}
 dialog form{position:absolute;top:.5rem;right:.5rem}
 dialog button{font-size:1.6rem;background:var(--card);color:var(--ink);border:0;border-radius:50%;width:2.6rem;height:2.6rem;cursor:pointer}
-@media (prefers-reduced-motion:reduce){.hearts{display:none}.down{animation:none}.gallery figure{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+.band{position:fixed;left:0;right:0;z-index:0;overflow:hidden;white-space:nowrap;pointer-events:none;font-size:.85rem;letter-spacing:.08em;color:var(--rose);background:var(--soft);opacity:.8;padding:.45rem 0}
+.band.top{top:0;padding-top:calc(.45rem + env(safe-area-inset-top,0px))}
+.band.bottom{bottom:0;padding-bottom:calc(.45rem + env(safe-area-inset-bottom,0px))}
+.band .track{display:inline-flex;animation:scroll var(--dur,60s) linear infinite}
+.band.bottom .track{animation-direction:reverse}
+.band span{padding-right:3rem}
+@keyframes scroll{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.band{display:none}.hearts{display:none}.down{animation:none}.gallery figure{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <div class="hearts" id="hearts" aria-hidden="true"></div>
+<div class="band top" aria-hidden="true"><div class="track"></div></div>
+<div class="band bottom" aria-hidden="true"><div class="track"></div></div>
 <header>
   <p class="eyebrow">Gi e Gui</p>
   <h1>Guilherme<br><em>ama</em><br>Giovanna</h1>
@@ -69,11 +78,33 @@ function dayNumber(){
 function render(){
   document.getElementById("n").textContent=dayNumber();
   document.getElementById("since").textContent="desde 4 de dezembro de 2026";
+  buildBands();
 }
 function schedule(){
   const t=new Date(), next=new Date(t.getFullYear(),t.getMonth(),t.getDate()+1,0,0,1);
   setTimeout(()=>{render();schedule()},next-t);
 }
+// Texto de cada dia (os dias sem texto próprio usam "Gui ama Gi"). Dia 1 = 04/12/2026.
+const EVENTS={1:"Gui ama Gi. Início de namoro",5:"Gui conversa com o pai de Gi e ama Gi"};
+const pad=n=>String(n).padStart(2,"0");
+function fmt(i){const d=new Date(2026,11,4+i-1);return pad(d.getDate())+"/"+pad(d.getMonth()+1)+"/"+d.getFullYear()}
+function buildBands(){
+  const n=dayNumber(),list=[];
+  for(let i=1;i<=n;i++)list.push(fmt(i)+": "+(EVENTS[i]||"Gui ama Gi")+" ❤️");
+  document.querySelectorAll(".band").forEach(b=>{
+    const tr=b.querySelector(".track"),set=document.createElement("div");
+    set.style.display="inline-flex";
+    list.forEach(t=>{const s=document.createElement("span");s.textContent=t;set.appendChild(s)});
+    tr.replaceChildren(set);
+    const k=Math.max(1,Math.ceil(innerWidth/(set.getBoundingClientRect().width||1)));
+    const half=document.createElement("div");half.style.display="inline-flex";
+    for(let i=0;i<k;i++)half.appendChild(set.cloneNode(true));
+    tr.replaceChildren(half,half.cloneNode(true));
+    b.style.setProperty("--dur",Math.max(20,half.getBoundingClientRect().width/60)+"s");
+  });
+}
+let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(buildBands,250)});
+addEventListener("load",buildBands);
 render();schedule();
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)render()});
 
