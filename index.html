@@ -67,23 +67,82 @@ dialog form button{font-size:1.6rem;background:var(--card);color:var(--ink);bord
 #egg .shots img{border-radius:0;max-height:none;max-width:100%}
 @keyframes eggpop{from{transform:scale(.7) rotate(-6deg);opacity:0}}
 @media (prefers-reduced-motion:reduce){#egg .sheet{animation:none}.hearts{display:none}.down{animation:none}.gallery figure{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+[hidden]{display:none!important}
+.love{display:flex;flex-direction:column;align-items:center;gap:.15rem}
+.love-line{display:flex;align-items:center;gap:.7rem;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:500;color:var(--rose);font-size:clamp(1.35rem,5vw,2rem)}
+.love-line::before,.love-line::after{content:"";width:clamp(1.5rem,8vw,3.5rem);height:1px;background:linear-gradient(to right,transparent,var(--rose))}
+.love-line::after{transform:scaleX(-1)}
+.beat{display:inline-block;animation:beat 1.8s ease-in-out infinite}
+@keyframes beat{50%{transform:scale(1.18)}}
+.folders{position:relative;z-index:1;max-width:780px;margin:0 auto;padding:1rem 1.25rem 4rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:2.6rem 2rem;justify-items:center}
+.folder{position:relative;display:block;width:100%;max-width:340px;aspect-ratio:1/.86;color:var(--ink);text-decoration:none;transition:transform .35s;-webkit-tap-highlight-color:transparent}
+.folder:hover,.folder:focus-visible{transform:translateY(-4px)}
+.folder:focus-visible{outline:4px solid var(--rose);outline-offset:8px;border-radius:18px}
+.f-tab,.f-body{position:absolute;left:0;background:var(--soft)}
+.f-tab{top:0;width:40%;height:18%;border-radius:14px 14px 0 0}
+.f-body{top:10%;right:0;bottom:0;border-radius:0 22px 22px 22px}
+.f-peek{position:absolute;left:7%;right:7%;top:6%;height:60%;transition:transform .35s}
+.folder:hover .f-peek,.folder:focus-visible .f-peek{transform:translateY(-12px)}
+.f-peek img{position:absolute;width:36%;aspect-ratio:3/4;object-fit:cover;background:#fff;padding:.25rem .25rem .9rem;box-shadow:0 3px 10px rgba(0,0,0,.28);transform:rotate(var(--r))}
+.mini{position:absolute;width:46%;height:90%;padding:.4rem .4rem .4rem 1.5rem;border-radius:3px 7px 7px 3px;background-color:#fffdf5;color:#9b1c4a;font:700 1rem/1.3rem "Caveat","Segoe Print",cursive;box-shadow:0 3px 10px rgba(0,0,0,.28);transform:rotate(var(--r));background-image:linear-gradient(to right,transparent 1.2rem,rgba(214,51,108,.55) 1.2rem,rgba(214,51,108,.55) calc(1.2rem + 1px),transparent calc(1.2rem + 1px)),repeating-linear-gradient(to bottom,transparent 0,transparent 1.2rem,rgba(90,130,200,.3) 1.2rem,rgba(90,130,200,.3) 1.3rem)}
+.f-front{position:absolute;left:0;right:0;bottom:0;height:62%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15rem;padding:.5rem;text-align:center;background:var(--card);border-radius:8px 22px 22px 22px;box-shadow:0 -4px 16px rgba(214,51,108,.12),0 12px 30px rgba(214,51,108,.22)}
+.f-title{font-family:"Playfair Display",Georgia,serif;font-size:clamp(1.5rem,6vw,1.9rem);line-height:1.1}
+.f-count{opacity:.75}
+.f-open{margin-top:.3rem;font-size:.8rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.back{position:relative;z-index:1;display:inline-flex;align-items:center;gap:.4rem;margin-bottom:1rem;padding:.45rem 1.1rem;border-radius:999px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:600;box-shadow:0 4px 14px rgba(214,51,108,.18)}
+.back:focus-visible{outline:3px solid var(--rose)}
+.diary h2:focus{outline:none}
+#v-album{padding-left:0;padding-right:0}#v-album>.back,#v-album>h2,#v-album>.sub{margin-left:1rem;margin-right:1rem}#v-album>h2,#v-album>.sub{margin-left:0;margin-right:0}
+.book{max-width:520px;margin:0 auto;perspective:1400px}
+#page{transform:none;transform-origin:left center;min-height:22rem}
+.tape{position:absolute;top:-.7rem;left:50%;width:6rem;height:1.5rem;margin-left:-3rem;background:rgba(249,201,214,.8);transform:rotate(-2deg);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.pgno{margin-top:1rem;text-align:center;color:#9b1c4a;font-size:1.1rem;opacity:.8}
+.out-next{animation:outnext .26s ease-in forwards}.in-next{animation:innext .32s ease-out}
+.out-prev{animation:outprev .26s ease-in forwards}.in-prev{animation:inprev .32s ease-out}
+@keyframes outnext{to{transform:rotateY(-70deg);opacity:0}}@keyframes innext{from{transform:translateX(28px);opacity:0}}
+@keyframes outprev{to{transform:translateX(28px);opacity:0}}@keyframes inprev{from{transform:rotateY(-70deg);opacity:0}}
+.pager{position:sticky;bottom:.8rem;z-index:3;display:flex;align-items:center;gap:.6rem;max-width:520px;margin:1.4rem auto 0;padding:.5rem;border-radius:999px;background:var(--card);box-shadow:0 8px 26px rgba(214,51,108,.28)}
+.pager button{flex:none;width:2.8rem;height:2.8rem;border:0;border-radius:50%;background:var(--rose);color:#fff;font-size:1.6rem;line-height:1;cursor:pointer}
+.pager button:disabled{opacity:.35;cursor:default}
+.pager select{flex:1;min-width:0;height:2.8rem;padding:0 1rem;border:1px solid var(--soft);border-radius:999px;background:var(--bg);color:var(--ink);font:inherit}
+#dlg{width:100%;height:100%;max-width:100vw;max-height:100vh;max-height:100dvh;margin:0;inset:0}
+#dlg[open]{display:flex;align-items:center;justify-content:center}
+#dlg img{max-width:94vw;max-height:76vh;max-height:76dvh;width:auto;height:auto;object-fit:contain;animation:lbin .3s}
+@keyframes lbin{from{opacity:0;transform:scale(.97)}}
+.lbn{position:absolute;top:50%;margin-top:-1.4rem;width:2.8rem;height:2.8rem;border:0;border-radius:50%;background:var(--card);color:var(--ink);font-size:1.8rem;line-height:1;cursor:pointer;opacity:.92}
+#lbPrev{left:.5rem}#lbNext{right:.5rem}
+.lbbar{position:absolute;left:0;right:0;bottom:.9rem;display:flex;flex-direction:column;align-items:center;gap:.5rem;color:#fff}
+.lbbar button{border:0;border-radius:999px;padding:.55rem 1.2rem;background:var(--card);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.beat,#dlg img{animation:none}.folder,.f-peek{transition:none}}
 </style>
 </head>
 <body>
 <div class="hearts" id="hearts" aria-hidden="true"></div>
-<header>
+<header class="home">
   <p class="eyebrow">Gi e Gui</p>
   <h1>Guilherme<br><em>ama</em><br>Giovanna</h1>
   <div class="day" aria-live="polite"><span>Dia</span><b id="n">1</b></div>
-  <p class="since" id="since"></p>
-  <a class="down" href="#fotos" aria-label="Ver as fotos">↓</a>
+  <div class="love"><p class="love-line">Gui ama Gi <span class="beat" aria-hidden="true">❤️</span></p><p class="since" id="since"></p></div>
+  <a class="down" href="#fotos" aria-label="Ver as pastas">↓</a>
 </header>
-<p class="lead" id="fotos">Cada dia com você vira lembrança.</p>
-<main class="gallery" id="gallery"></main>
-<section class="diary" id="diario"><h2>Nosso diário</h2><p class="sub">Um dia de cada vez.</p><div class="sheets" id="sheets"></div></section>
+<p class="lead home" id="fotos">Cada dia com você vira lembrança.</p>
+<nav class="folders home" id="pastas" aria-label="Pastas">
+  <a class="folder" href="#album"><i class="f-tab"></i><i class="f-body"></i>
+    <span class="f-peek" aria-hidden="true"><img src="photos/p01.jpg" alt="" loading="lazy" style="left:0;top:8%;--r:-9deg"><img src="photos/p05.jpg" alt="" loading="lazy" style="left:32%;top:0;--r:3deg"><img src="photos/p07.jpg" alt="" loading="lazy" style="left:63%;top:10%;--r:10deg"></span>
+    <span class="f-front"><b class="f-title">Álbum de fotos</b><span class="f-count" id="cAlbum"></span><span class="f-open">abrir ›</span></span></a>
+  <a class="folder" href="#diario"><i class="f-tab"></i><i class="f-body"></i>
+    <span class="f-peek" aria-hidden="true"><span class="mini" style="left:4%;top:6%;--r:-5deg">04/12/2026<br>Gui ama Gi ❤️</span><span class="mini" style="left:46%;top:0;--r:4deg">05/12/2026<br>Gui ama Gi ❤️</span></span>
+    <span class="f-front"><b class="f-title">Diário de namoro</b><span class="f-count" id="cDiario"></span><span class="f-open">abrir ›</span></span></a>
+</nav>
+<section class="diary" id="v-album" hidden><a class="back" href="#pastas">← Voltar</a><h2 tabindex="-1">Álbum de fotos</h2><p class="sub">Toque em uma foto para ver maior.</p><div class="gallery" id="gallery"></div></section>
+<section class="diary" id="v-diario" hidden><a class="back" href="#pastas">← Voltar</a><h2 tabindex="-1">Diário de namoro</h2><p class="sub">Um dia de cada vez.</p>
+  <div class="book" id="book"><article class="sheet" id="page" aria-live="polite"></article></div>
+  <div class="pager"><button type="button" id="prevPg" aria-label="Página anterior">‹</button><select id="jump" aria-label="Ir para a data"></select><button type="button" id="nextPg" aria-label="Próxima página">›</button></div>
+</section>
 <footer>Feito com amor <button id="eggbtn" type="button" aria-label="coração">❤️</button></footer>
 <dialog id="egg"><form method="dialog"><button aria-label="Fechar">×</button></form><article class="sheet" id="eggsheet"></article></dialog>
-<dialog id="dlg"><form method="dialog"><button aria-label="Fechar">×</button></form><img id="big" alt=""></dialog>
+<dialog id="dlg"><form method="dialog"><button aria-label="Fechar">×</button></form><button type="button" class="lbn" id="lbPrev" aria-label="Foto anterior">‹</button><img id="big" alt=""><button type="button" class="lbn" id="lbNext" aria-label="Próxima foto">›</button><div class="lbbar"><button type="button" id="lbBack"></button><span id="lbCount"></span></div></dialog>
 <script>
 // Dia 1 = 4 de dezembro de 2026. Muda sozinho à meia-noite (horário do aparelho).
 const START=new Date(2026,11,4);
@@ -108,30 +167,73 @@ const IMPORTANT={1:"Pedido de namoro",2:"Conheceu a família",3:"Conversa com o 
 const DAYPHOTOS={1:["p08","p09","p10","p20"],2:["p21","p22","p23","p24","p25"],3:["p04","p03","p26","p27","p28"],7:["p19","p29"]};
 const DDIMS={"p25": [1100, 825]};
 const ALT={p08:"Sorriso largo com um buquê de rosas vermelhas",p09:"Espiando por trás de um buquê de rosas",p10:"Rosas vermelhas e um olhar tímido",p20:"Mãos do casal com anéis sobre as rosas",p21:"Selfie no espelho do elevador, o casal abraçado",p22:"Selfie do casal com um beijinho na mão do anel",p23:"Selfie do casal mostrando a mão com o anel",p24:"Selfie do casal mostrando as mãos com os anéis",p25:"Selfie sorrindo, com a mão do anel à mostra ao fundo",p03:"Selfie no espelho, os dois sorrindo",p04:"Beijo na bochecha em frente ao espelho",p26:"Selfie no espelho, mostrando a mão com o anel",p27:"O casal no espelho, com carinha de beijinho",p28:"O casal abraçado em frente ao espelho",p19:"Selfie no espelho, o casal abraçado e sorrindo",p29:"O casal abraçado no espelho, rindo"};
+const PD={"p01":[825,1100],"p02":[1100,825],"p03":[825,1100],"p04":[825,1100],"p05":[825,1100],"p06":[825,1100],"p07":[825,1100],"p08":[825,1100],"p09":[825,1100],"p10":[825,1100],"p11":[1100,825],"p12":[825,1100],"p13":[825,1100],"p14":[825,1100],"p15":[825,1100],"p16":[825,1100],"p17":[825,1100],"p18":[825,1100],"p19":[825,1100],"p20":[825,1100],"p21":[825,1100],"p22":[825,1100],"p23":[825,1100],"p24":[825,1100],"p25":[1100,825],"p26":[825,1100],"p27":[825,1100],"p28":[825,1100],"p29":[825,1100],"p30":[1100,825],"p31":[1100,825]};
+let cur=0,busy=false;
+const RM=matchMedia("(prefers-reduced-motion:reduce)"),jump=document.getElementById("jump"),prevPg=document.getElementById("prevPg"),nextPg=document.getElementById("nextPg"),book=document.getElementById("book");
 function buildBands(){
-  const n=dayNumber(),box=document.getElementById("sheets");
-  box.replaceChildren();
-  for(let i=1;i<=n;i++){
-    const sh=document.createElement("article");sh.className="sheet";
-    const ph=DAYPHOTOS[i]||[];if(ph.length)sh.classList.add("big");
-    const d=document.createElement("div");d.className="sdate";d.textContent=fmt(i);
-    if(IMPORTANT[i]){const b=document.createElement("span");b.className="badge";b.textContent="★ "+IMPORTANT[i];d.appendChild(b)}
-    sh.appendChild(d);
-    const t=document.createElement("p");t.className="stext";t.textContent=(EVENTS[i]||"Gui ama Gi")+" ❤️";sh.appendChild(t);
-    if(ph.length){
-      const g2=document.createElement("div");g2.className="shots";
-      ph.forEach((f,k)=>{
-        const b=document.createElement("button"),im=document.createElement("img");
-        im.src="photos/"+f+".jpg";im.alt=ALT[f]||"";im.loading="lazy";const dd=DDIMS[f]||[825,1100];im.width=dd[0];im.height=dd[1];
-        b.type="button";b.style.setProperty("--r",(k%2?1.5:-1.5)+"deg");b.setAttribute("aria-label","Ampliar foto");
-        b.onclick=()=>{big.src=im.src;big.alt=im.alt;dlg.showModal()};
-        b.appendChild(im);g2.appendChild(b);
-      });
-      sh.appendChild(g2);
-    }
-    box.appendChild(sh);
-  }
+  const n=dayNumber();if(cur>n-1)cur=n-1;
+  jump.replaceChildren();
+  for(let i=1;i<=n;i++){const o=document.createElement("option");o.value=i-1;o.textContent=fmt(i)+(IMPORTANT[i]?" ★ "+IMPORTANT[i]:"");jump.appendChild(o)}
+  document.getElementById("cDiario").textContent=n+(n>1?" páginas":" página");
+  drawPage();
 }
+function drawPage(){
+  const i=cur+1,n=dayNumber(),pg=document.getElementById("page"),ph=DAYPHOTOS[i]||[];
+  pg.replaceChildren();
+  const tp=document.createElement("i");tp.className="tape";pg.appendChild(tp);
+  const d=document.createElement("div");d.className="sdate";d.textContent=fmt(i);
+  if(IMPORTANT[i]){const bd=document.createElement("span");bd.className="badge";bd.textContent="★ "+IMPORTANT[i];d.appendChild(bd)}
+  pg.appendChild(d);
+  const t=document.createElement("p");t.className="stext";t.textContent=(EVENTS[i]||"Gui ama Gi")+" ❤️";pg.appendChild(t);
+  if(ph.length){
+    const L=ph.map(f=>({src:"photos/"+f+".jpg",alt:ALT[f]||""})),g2=document.createElement("div");g2.className="shots";
+    L.forEach((p,k)=>{
+      const bt=document.createElement("button"),im=document.createElement("img"),dd=PD[ph[k]]||[825,1100];
+      im.src=p.src;im.alt=p.alt;im.loading="lazy";im.width=dd[0];im.height=dd[1];
+      bt.type="button";bt.style.setProperty("--r",(k%2?1.5:-1.5)+"deg");bt.setAttribute("aria-label","Ampliar foto");
+      bt.onclick=()=>openLB(L,k,"↩ Voltar à página");
+      bt.appendChild(im);g2.appendChild(bt);
+    });
+    pg.appendChild(g2);
+  }
+  const f=document.createElement("div");f.className="pgno";f.textContent="❤ página "+i+" de "+n+" ❤";pg.appendChild(f);
+  jump.value=cur;prevPg.disabled=cur<=0;nextPg.disabled=cur>=n-1;
+}
+function go(to){
+  const n=dayNumber();to=Math.max(0,Math.min(n-1,to));
+  if(to===cur||busy)return;
+  const dir=to>cur?"next":"prev",pg=document.getElementById("page");
+  const fin=()=>{const r=book.getBoundingClientRect();if(r.top<0)scrollTo({top:scrollY+r.top-12,behavior:"instant"})};
+  if(RM.matches){cur=to;drawPage();fin();return}
+  busy=true;pg.classList.add("out-"+dir);
+  setTimeout(()=>{cur=to;drawPage();fin();pg.classList.remove("out-"+dir);pg.classList.add("in-"+dir);
+    setTimeout(()=>{pg.classList.remove("in-"+dir);busy=false},320)},260);
+}
+prevPg.onclick=()=>go(cur-1);nextPg.onclick=()=>go(cur+1);jump.onchange=()=>go(+jump.value);
+let sx=0,sy=0;
+function swipe(el,fn){
+  el.addEventListener("touchstart",e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+  el.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)fn(dx<0?1:-1)});
+}
+swipe(book,s=>go(cur+s));
+let LB=[],li=0;
+const lbPrev=document.getElementById("lbPrev"),lbNext=document.getElementById("lbNext");
+function openLB(list,i,back){LB=list;li=i;document.getElementById("lbBack").textContent=back;showLB();if(!dlg.open)dlg.showModal()}
+function showLB(){
+  const p=LB[li];big.src=p.src;big.alt=p.alt;
+  big.style.animation="none";void big.offsetWidth;big.style.animation="";
+  document.getElementById("lbCount").textContent=(li+1)+" / "+LB.length;
+  lbPrev.hidden=lbNext.hidden=LB.length<2;
+  [1,-1].forEach(x=>{const q=LB[(li+x+LB.length)%LB.length];if(q)new Image().src=q.src});
+}
+function lbStep(x){li=(li+x+LB.length)%LB.length;showLB()}
+lbPrev.onclick=()=>lbStep(-1);lbNext.onclick=()=>lbStep(1);
+document.getElementById("lbBack").onclick=()=>dlg.close();
+document.addEventListener("keydown",e=>{
+  if(e.target.tagName==="SELECT")return;
+  const x=e.key==="ArrowLeft"?-1:e.key==="ArrowRight"?1:0;if(!x)return;
+  if(dlg.open)lbStep(x);else if(!document.getElementById("v-diario").hidden)go(cur+x);
+});
 const EGG0=new Date(2026,5,26);
 const EALT={p30:"O casal no sofá, fazendo pose",p31:"O casal no sofá, sorrindo e fazendo pose"};
 function openEgg(){
@@ -144,11 +246,12 @@ function openEgg(){
     const p=document.createElement("p");p.className="stext";p.textContent=x;sh.appendChild(p);
   });
   const g2=document.createElement("div");g2.className="shots";
+  const EL=["p30","p31"].map(f=>({src:"photos/"+f+".jpg",alt:EALT[f]}));
   ["p30","p31"].forEach((f,k)=>{
     const b=document.createElement("button"),im=document.createElement("img");
     im.src="photos/"+f+".jpg";im.alt=EALT[f];im.width=1100;im.height=825;
     b.type="button";b.style.setProperty("--r",(k%2?1.5:-1.5)+"deg");b.setAttribute("aria-label","Ampliar foto");
-    b.onclick=()=>{big.src=im.src;big.alt=im.alt;dlg.showModal()};
+    b.onclick=()=>openLB(EL,k,"↩ Voltar");
     b.appendChild(im);g2.appendChild(b);
   });
   sh.appendChild(g2);
@@ -182,14 +285,26 @@ const photos=[
 const DIMS={"p02": [1100, 825], "p11": [1100, 825], "p12": [825, 1100], "p13": [825, 1100], "p14": [825, 1100], "p15": [825, 1100], "p16": [825, 1100], "p17": [825, 1100], "p18": [825, 1100]};
 const g=document.getElementById("gallery"),dlg=document.getElementById("dlg"),big=document.getElementById("big");
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.1});
-photos.forEach(([f,alt])=>{
+const AL=photos.map(([f,alt])=>({f,alt,src:"photos/"+f+".jpg"}));
+Object.keys(DAYPHOTOS).sort((x,y)=>x-y).forEach(d=>DAYPHOTOS[d].forEach(f=>AL.push({f,alt:ALT[f]||"",src:"photos/"+f+".jpg"})));
+document.getElementById("cAlbum").textContent=AL.length+" fotos";
+AL.forEach(({f,alt},k)=>{
   const fig=document.createElement("figure"),b=document.createElement("button"),im=document.createElement("img");
-  im.src="photos/"+f+".jpg";im.alt=alt;im.loading="lazy";const d=DIMS[f]||[825,1100];im.width=d[0];im.height=d[1];
+  im.src="photos/"+f+".jpg";im.alt=alt;im.loading="lazy";const d=PD[f]||[825,1100];im.width=d[0];im.height=d[1];
   b.type="button";b.setAttribute("aria-label","Ampliar foto");
-  b.onclick=()=>{big.src=im.src;big.alt=alt;dlg.showModal()};
+  b.onclick=()=>openLB(AL,k,"▦ Voltar a todas as fotos");
   b.appendChild(im);fig.appendChild(b);g.appendChild(fig);io.observe(fig);
 });
 dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
+swipe(dlg,x=>lbStep(x));
+const HOME=[...document.querySelectorAll(".home")],VA=document.getElementById("v-album"),VD=document.getElementById("v-diario");
+function route(first){
+  const h=location.hash,v=h==="#album"?"album":h==="#diario"?"diario":"home";
+  HOME.forEach(x=>x.hidden=v!=="home");VA.hidden=v!=="album";VD.hidden=v!=="diario";
+  if(v==="home"){if(!first&&(h===""||h==="#pastas"))document.getElementById("pastas").scrollIntoView({block:"center",behavior:"instant"})}
+  else{scrollTo({top:0,behavior:"instant"});(v==="album"?VA:VD).querySelector("h2").focus({preventScroll:true})}
+}
+addEventListener("hashchange",()=>route());route(true);
 const hs=document.getElementById("hearts");
 for(let i=0;i<14;i++){
   const h=document.createElement("i");h.textContent=["❤️","💗","💕"][i%3];
