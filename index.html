@@ -93,12 +93,13 @@ function schedule(){
   setTimeout(()=>{render();schedule()},next-t);
 }
 // Texto de cada dia (os dias sem texto próprio usam "Gui ama Gi"). Dia 1 = 04/12/2026.
-const EVENTS={1:"Gui e Gi começam a namorar",3:"Gui conversa com o pai de Gi e ama Gi"};
+const EVENTS={1:"Gui e Gi começam a namorar",2:"Gui conhece a família de Gi e ama Gi",3:"Gui conversa com o pai de Gi e ama Gi"};
 const pad=n=>String(n).padStart(2,"0");
 function fmt(i){const d=new Date(2026,11,4+i-1);return pad(d.getDate())+"/"+pad(d.getMonth()+1)+"/"+d.getFullYear()}
-const IMPORTANT={1:"Pedido de namoro"};
-const DAYPHOTOS={1:["p08","p09","p10","p20"]};
-const ALT={p08:"Sorriso largo com um buquê de rosas vermelhas",p09:"Espiando por trás de um buquê de rosas",p10:"Rosas vermelhas e um olhar tímido",p20:"Mãos do casal com anéis sobre as rosas"};
+const IMPORTANT={1:"Pedido de namoro",2:"Conheceu a família"};
+const DAYPHOTOS={1:["p08","p09","p10","p20"],2:["p21","p22","p23","p24","p25"]};
+const DDIMS={"p25": [1100, 825]};
+const ALT={p08:"Sorriso largo com um buquê de rosas vermelhas",p09:"Espiando por trás de um buquê de rosas",p10:"Rosas vermelhas e um olhar tímido",p20:"Mãos do casal com anéis sobre as rosas",p21:"Selfie no espelho do elevador, o casal abraçado",p22:"Selfie do casal com um beijinho na mão do anel",p23:"Selfie do casal mostrando a mão com o anel",p24:"Selfie do casal mostrando as mãos com os anéis",p25:"Selfie sorrindo, com a mão do anel à mostra ao fundo"};
 function buildBands(){
   const n=dayNumber(),box=document.getElementById("sheets");
   box.replaceChildren();
@@ -113,7 +114,7 @@ function buildBands(){
       const g2=document.createElement("div");g2.className="shots";
       ph.forEach((f,k)=>{
         const b=document.createElement("button"),im=document.createElement("img");
-        im.src="photos/"+f+".jpg";im.alt=ALT[f]||"";im.loading="lazy";im.width=825;im.height=1100;
+        im.src="photos/"+f+".jpg";im.alt=ALT[f]||"";im.loading="lazy";const dd=DDIMS[f]||[825,1100];im.width=dd[0];im.height=dd[1];
         b.type="button";b.style.setProperty("--r",(k%2?1.5:-1.5)+"deg");b.setAttribute("aria-label","Ampliar foto");
         b.onclick=()=>{big.src=im.src;big.alt=im.alt;dlg.showModal()};
         b.appendChild(im);g2.appendChild(b);
