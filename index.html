@@ -59,7 +59,14 @@ dialog button{font-size:1.6rem;background:var(--card);color:var(--ink);border:0;
 .shots button:focus-visible{outline:3px solid var(--rose)}
 .shots img{display:block;width:100%;height:auto}
 @media (min-width:640px){.sheet.big{grid-column:span 2}}
-@media (prefers-reduced-motion:reduce){.hearts{display:none}.down{animation:none}.gallery figure{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+#eggbtn{background:none;border:0;font:inherit;cursor:pointer;padding:.2rem;border-radius:8px;transition:transform .15s}
+#eggbtn.tap{transform:scale(1.6)}
+#egg{width:min(92vw,520px);max-height:92vh;overflow:auto}
+#egg .sheet{transform:none;animation:eggpop .5s cubic-bezier(.3,1.6,.5,1)}
+#egg .sheet::after{background:radial-gradient(circle,#2a0a17 0 .34rem,transparent .36rem) 0 0/100% 3.2rem repeat-y}
+#egg .shots img{border-radius:0;max-height:none;max-width:100%}
+@keyframes eggpop{from{transform:scale(.7) rotate(-6deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){#egg .sheet{animation:none}.hearts{display:none}.down{animation:none}.gallery figure{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -74,7 +81,8 @@ dialog button{font-size:1.6rem;background:var(--card);color:var(--ink);border:0;
 <p class="lead" id="fotos">Cada dia com você vira lembrança.</p>
 <main class="gallery" id="gallery"></main>
 <section class="diary" id="diario"><h2>Nosso diário</h2><p class="sub">Um dia de cada vez.</p><div class="sheets" id="sheets"></div></section>
-<footer>Feito com amor ❤️</footer>
+<footer>Feito com amor <button id="eggbtn" type="button" aria-label="coração">❤️</button></footer>
+<dialog id="egg"><form method="dialog"><button aria-label="Fechar">×</button></form><article class="sheet" id="eggsheet"></article></dialog>
 <dialog id="dlg"><form method="dialog"><button aria-label="Fechar">×</button></form><img id="big" alt=""></dialog>
 <script>
 // Dia 1 = 4 de dezembro de 2026. Muda sozinho à meia-noite (horário do aparelho).
@@ -124,6 +132,35 @@ function buildBands(){
     box.appendChild(sh);
   }
 }
+const EGG0=new Date(2026,5,26);
+const EALT={p30:"O casal no sofá, fazendo pose",p31:"O casal no sofá, sorrindo e fazendo pose"};
+function openEgg(){
+  const t=new Date(),today=new Date(t.getFullYear(),t.getMonth(),t.getDate());
+  const days=(a,b)=>Math.round((b-a)/864e5);
+  const sh=document.getElementById("eggsheet");sh.replaceChildren();
+  const d=document.createElement("div");d.className="sdate";d.textContent="26/06/2026";
+  const bg2=document.createElement("span");bg2.className="badge";bg2.textContent="★ Segredinho";d.appendChild(bg2);sh.appendChild(d);
+  ["Gui e Gi começam a ficar ❤️","Faz "+days(EGG0,today)+" dias.",days(EGG0,START)+" dias depois veio o pedido de namoro."].forEach(x=>{
+    const p=document.createElement("p");p.className="stext";p.textContent=x;sh.appendChild(p);
+  });
+  const g2=document.createElement("div");g2.className="shots";
+  ["p30","p31"].forEach((f,k)=>{
+    const b=document.createElement("button"),im=document.createElement("img");
+    im.src="photos/"+f+".jpg";im.alt=EALT[f];im.width=1100;im.height=825;
+    b.type="button";b.style.setProperty("--r",(k%2?1.5:-1.5)+"deg");b.setAttribute("aria-label","Ampliar foto");
+    b.onclick=()=>{big.src=im.src;big.alt=im.alt;dlg.showModal()};
+    b.appendChild(im);g2.appendChild(b);
+  });
+  sh.appendChild(g2);
+  document.getElementById("egg").showModal();
+}
+let taps=0,tt;const eb=document.getElementById("eggbtn");
+eb.addEventListener("click",()=>{
+  taps++;eb.classList.add("tap");setTimeout(()=>eb.classList.remove("tap"),150);
+  clearTimeout(tt);tt=setTimeout(()=>{taps=0},1500);
+  if(taps>=3){taps=0;openEgg()}
+});
+document.getElementById("egg").addEventListener("click",e=>{if(e.target.id==="egg")e.target.close()});
 render();schedule();
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)render()});
 
