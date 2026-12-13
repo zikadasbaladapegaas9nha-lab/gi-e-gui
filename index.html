@@ -132,7 +132,7 @@ dialog form button{font-size:1.6rem;background:var(--card);color:var(--ink);bord
     <span class="f-peek" aria-hidden="true"><img src="photos/p01.jpg" alt="" loading="lazy" style="left:0;top:8%;--r:-9deg"><img src="photos/p05.jpg" alt="" loading="lazy" style="left:32%;top:0;--r:3deg"><img src="photos/p07.jpg" alt="" loading="lazy" style="left:63%;top:10%;--r:10deg"></span>
     <span class="f-front"><b class="f-title">Álbum de fotos</b><span class="f-count" id="cAlbum"></span><span class="f-open">abrir ›</span></span></a>
   <a class="folder" href="#diario"><i class="f-tab"></i><i class="f-body"></i>
-    <span class="f-peek" aria-hidden="true"><span class="mini" style="left:4%;top:6%;--r:-5deg">04/12/2026<br>Gui ama Gi ❤️</span><span class="mini" style="left:46%;top:0;--r:4deg">05/12/2026<br>Gui ama Gi ❤️</span></span>
+    <span class="f-peek" aria-hidden="true"><span class="mini" style="left:4%;top:6%;--r:-5deg">27/07/2026<br>Primeiro date ❤️</span><span class="mini" style="left:46%;top:0;--r:4deg">04/12/2026<br>Namoro ❤️</span></span>
     <span class="f-front"><b class="f-title">Diário de namoro</b><span class="f-count" id="cDiario"></span><span class="f-open">abrir ›</span></span></a>
 </nav>
 <section class="diary" id="v-album" hidden><a class="back" href="#pastas">← Voltar</a><h2 tabindex="-1">Álbum de fotos</h2><p class="sub">Toque em uma foto para ver maior.</p><div class="gallery" id="gallery"></div></section>
@@ -166,25 +166,30 @@ function fmt(i){const d=new Date(2026,11,4+i-1);return pad(d.getDate())+"/"+pad(
 const IMPORTANT={1:"Pedido de namoro",2:"Conheceu a família",3:"Conversa com o pai dela",7:"Tarde de filme"};
 const DAYPHOTOS={1:["p08","p09","p10","p20"],2:["p21","p22","p23","p24","p25"],3:["p04","p03","p26","p27","p28"],7:["p19","p29"]};
 const DDIMS={"p25": [1100, 825]};
-const ALT={p08:"Sorriso largo com um buquê de rosas vermelhas",p09:"Espiando por trás de um buquê de rosas",p10:"Rosas vermelhas e um olhar tímido",p20:"Mãos do casal com anéis sobre as rosas",p21:"Selfie no espelho do elevador, o casal abraçado",p22:"Selfie do casal com um beijinho na mão do anel",p23:"Selfie do casal mostrando a mão com o anel",p24:"Selfie do casal mostrando as mãos com os anéis",p25:"Selfie sorrindo, com a mão do anel à mostra ao fundo",p03:"Selfie no espelho, os dois sorrindo",p04:"Beijo na bochecha em frente ao espelho",p26:"Selfie no espelho, mostrando a mão com o anel",p27:"O casal no espelho, com carinha de beijinho",p28:"O casal abraçado em frente ao espelho",p19:"Selfie no espelho, o casal abraçado e sorrindo",p29:"O casal abraçado no espelho, rindo"};
-const PD={"p01":[825,1100],"p02":[1100,825],"p03":[825,1100],"p04":[825,1100],"p05":[825,1100],"p06":[825,1100],"p07":[825,1100],"p08":[825,1100],"p09":[825,1100],"p10":[825,1100],"p11":[1100,825],"p12":[825,1100],"p13":[825,1100],"p14":[825,1100],"p15":[825,1100],"p16":[825,1100],"p17":[825,1100],"p18":[825,1100],"p19":[825,1100],"p20":[825,1100],"p21":[825,1100],"p22":[825,1100],"p23":[825,1100],"p24":[825,1100],"p25":[1100,825],"p26":[825,1100],"p27":[825,1100],"p28":[825,1100],"p29":[825,1100],"p30":[1100,825],"p31":[1100,825]};
+const ALT={p08:"Sorriso largo com um buquê de rosas vermelhas",p09:"Espiando por trás de um buquê de rosas",p10:"Rosas vermelhas e um olhar tímido",p20:"Mãos do casal com anéis sobre as rosas",p21:"Selfie no espelho do elevador, o casal abraçado",p22:"Selfie do casal com um beijinho na mão do anel",p23:"Selfie do casal mostrando a mão com o anel",p24:"Selfie do casal mostrando as mãos com os anéis",p25:"Selfie sorrindo, com a mão do anel à mostra ao fundo",p03:"Selfie no espelho, os dois sorrindo",p04:"Beijo na bochecha em frente ao espelho",p26:"Selfie no espelho, mostrando a mão com o anel",p27:"O casal no espelho, com carinha de beijinho",p28:"O casal abraçado em frente ao espelho",p19:"Selfie no espelho, o casal abraçado e sorrindo",p29:"O casal abraçado no espelho, rindo",p32:"Selfie do casal de óculos, bem juntinhos, no primeiro date"};
+const PD={"p32":[825,1100],"p01":[825,1100],"p02":[1100,825],"p03":[825,1100],"p04":[825,1100],"p05":[825,1100],"p06":[825,1100],"p07":[825,1100],"p08":[825,1100],"p09":[825,1100],"p10":[825,1100],"p11":[1100,825],"p12":[825,1100],"p13":[825,1100],"p14":[825,1100],"p15":[825,1100],"p16":[825,1100],"p17":[825,1100],"p18":[825,1100],"p19":[825,1100],"p20":[825,1100],"p21":[825,1100],"p22":[825,1100],"p23":[825,1100],"p24":[825,1100],"p25":[1100,825],"p26":[825,1100],"p27":[825,1100],"p28":[825,1100],"p29":[825,1100],"p30":[1100,825],"p31":[1100,825]};
+// Páginas do diário: só os dias com lembrança. Para adicionar uma nova, inclua uma linha aqui (d = data, t = texto, b = selo, p = fotos).
+const ENTRIES=[{d:new Date(2026,6,27),t:"Gui e Gi no primeiro date",b:"Primeiro date",p:["p32"]}]
+  .concat(Object.keys(EVENTS).map(i=>({d:new Date(2026,11,3+ +i),t:EVENTS[i],b:IMPORTANT[i],p:DAYPHOTOS[i]||[]}))).sort((x,y)=>x.d-y.d);
+const fd=d=>pad(d.getDate())+"/"+pad(d.getMonth()+1)+"/"+d.getFullYear();
+function pages(){const t=new Date(),td=new Date(t.getFullYear(),t.getMonth(),t.getDate());return ENTRIES.filter(e=>e.d<=td)}
 let cur=0,busy=false;
 const RM=matchMedia("(prefers-reduced-motion:reduce)"),jump=document.getElementById("jump"),prevPg=document.getElementById("prevPg"),nextPg=document.getElementById("nextPg"),book=document.getElementById("book");
 function buildBands(){
-  const n=dayNumber();if(cur>n-1)cur=n-1;
+  const P=pages(),n=P.length;if(cur>n-1)cur=n-1;
   jump.replaceChildren();
-  for(let i=1;i<=n;i++){const o=document.createElement("option");o.value=i-1;o.textContent=fmt(i)+(IMPORTANT[i]?" ★ "+IMPORTANT[i]:"");jump.appendChild(o)}
+  P.forEach((e,k)=>{const o=document.createElement("option");o.value=k;o.textContent=fd(e.d)+(e.b?" ★ "+e.b:"");jump.appendChild(o)});
   document.getElementById("cDiario").textContent=n+(n>1?" páginas":" página");
   drawPage();
 }
 function drawPage(){
-  const i=cur+1,n=dayNumber(),pg=document.getElementById("page"),ph=DAYPHOTOS[i]||[];
+  const P=pages(),n=P.length,e=P[cur],i=cur+1,pg=document.getElementById("page"),ph=e.p;
   pg.replaceChildren();
   const tp=document.createElement("i");tp.className="tape";pg.appendChild(tp);
-  const d=document.createElement("div");d.className="sdate";d.textContent=fmt(i);
-  if(IMPORTANT[i]){const bd=document.createElement("span");bd.className="badge";bd.textContent="★ "+IMPORTANT[i];d.appendChild(bd)}
+  const d=document.createElement("div");d.className="sdate";d.textContent=fd(e.d);
+  if(e.b){const bd=document.createElement("span");bd.className="badge";bd.textContent="★ "+e.b;d.appendChild(bd)}
   pg.appendChild(d);
-  const t=document.createElement("p");t.className="stext";t.textContent=(EVENTS[i]||"Gui ama Gi")+" ❤️";pg.appendChild(t);
+  const t=document.createElement("p");t.className="stext";t.textContent=e.t+" ❤️";pg.appendChild(t);
   if(ph.length){
     const L=ph.map(f=>({src:"photos/"+f+".jpg",alt:ALT[f]||""})),g2=document.createElement("div");g2.className="shots";
     L.forEach((p,k)=>{
@@ -200,7 +205,7 @@ function drawPage(){
   jump.value=cur;prevPg.disabled=cur<=0;nextPg.disabled=cur>=n-1;
 }
 function go(to){
-  const n=dayNumber();to=Math.max(0,Math.min(n-1,to));
+  const n=pages().length;to=Math.max(0,Math.min(n-1,to));
   if(to===cur||busy)return;
   const dir=to>cur?"next":"prev",pg=document.getElementById("page");
   const fin=()=>{const r=book.getBoundingClientRect();if(r.top<0)scrollTo({top:scrollY+r.top-12,behavior:"instant"})};
@@ -286,7 +291,7 @@ const DIMS={"p02": [1100, 825], "p11": [1100, 825], "p12": [825, 1100], "p13": [
 const g=document.getElementById("gallery"),dlg=document.getElementById("dlg"),big=document.getElementById("big");
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.1});
 const AL=photos.map(([f,alt])=>({f,alt,src:"photos/"+f+".jpg"}));
-Object.keys(DAYPHOTOS).sort((x,y)=>x-y).forEach(d=>DAYPHOTOS[d].forEach(f=>AL.push({f,alt:ALT[f]||"",src:"photos/"+f+".jpg"})));
+ENTRIES.forEach(e=>e.p.forEach(f=>AL.push({f,alt:ALT[f]||"",src:"photos/"+f+".jpg"})));
 document.getElementById("cAlbum").textContent=AL.length+" fotos";
 AL.forEach(({f,alt},k)=>{
   const fig=document.createElement("figure"),b=document.createElement("button"),im=document.createElement("img");
