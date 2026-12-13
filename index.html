@@ -8,7 +8,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>❤️</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Nunito:wght@400;600&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#fff3f5;--ink:#4a0e24;--rose:#d6336c;--soft:#f9c9d6;--card:#fff;--gold:#b8860b}
 @media (prefers-color-scheme:dark){:root{--bg:#2a0a17;--ink:#ffe3ea;--rose:#ff7a9f;--soft:#5a1830;--card:#3a1022;--gold:#f0c46c}}
@@ -18,7 +18,7 @@ body{background:var(--bg);color:var(--ink);font-family:"Nunito",system-ui,sans-s
 .hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
 .hearts i{position:absolute;bottom:-2rem;font-style:normal;opacity:.0;animation:float linear infinite}
 @keyframes float{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:.35}100%{transform:translateY(-110vh) rotate(25deg);opacity:0}}
-header{position:relative;z-index:1;min-height:92vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:7.5rem 1.25rem 2rem;gap:1rem}
+header{position:relative;z-index:1;min-height:92vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:3rem 1.25rem 2rem;gap:1rem}
 .eyebrow{font-size:clamp(.85rem,2.6vw,1.05rem);letter-spacing:.35em;text-transform:uppercase;color:var(--gold);font-weight:600}
 h1{font-family:"Playfair Display",Georgia,serif;font-weight:700;line-height:1.02;font-size:clamp(2.8rem,12vw,7.5rem);letter-spacing:-.02em}
 h1 em{color:var(--rose);font-style:italic;font-weight:500}
@@ -43,15 +43,27 @@ dialog::backdrop{background:rgba(20,0,8,.88)}
 dialog img{max-width:94vw;max-height:90vh;border-radius:14px;display:block}
 dialog form{position:absolute;top:.5rem;right:.5rem}
 dialog button{font-size:1.6rem;background:var(--card);color:var(--ink);border:0;border-radius:50%;width:2.6rem;height:2.6rem;cursor:pointer}
-.band{position:fixed;top:0;left:0;max-width:100%;z-index:2;text-align:left;pointer-events:none;font-size:.8rem;line-height:1.5;letter-spacing:.04em;color:var(--rose);background:var(--soft);opacity:.92;padding:.5rem .9rem;padding-top:calc(.5rem + env(safe-area-inset-top,0px));border-bottom-right-radius:14px}
-.band span{display:block}
-.band span::before{content:"• "}
+.diary{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:1rem 1rem 4rem}
+.diary h2{font-family:"Playfair Display",Georgia,serif;text-align:center;font-size:clamp(2rem,7vw,3.2rem);margin-bottom:.3rem}
+.diary .sub{text-align:center;opacity:.8;margin-bottom:2rem}
+.sheets{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1.8rem;align-items:start}
+.sheet{position:relative;background-color:#fffdf5;color:#2b2233;padding:.4rem 1.1rem 1.2rem 3.2rem;border-radius:4px 10px 10px 4px;box-shadow:0 10px 26px rgba(0,0,0,.28);font-family:"Caveat","Segoe Print","Bradley Hand",cursive;font-size:1.35rem;line-height:1.6rem;background-image:linear-gradient(to right,transparent 2.35rem,rgba(214,51,108,.55) 2.35rem,rgba(214,51,108,.55) calc(2.35rem + 2px),transparent calc(2.35rem + 2px)),repeating-linear-gradient(to bottom,transparent 0,transparent 1.55rem,rgba(90,130,200,.3) 1.55rem,rgba(90,130,200,.3) 1.6rem)}
+.sheet::after{content:"";position:absolute;left:.7rem;top:.8rem;bottom:.8rem;width:1rem;background:radial-gradient(circle,var(--bg) 0 .34rem,transparent .36rem) 0 0/100% 3.2rem repeat-y}
+.sheet:nth-child(odd){transform:rotate(-.6deg)}
+.sheet:nth-child(even){transform:rotate(.7deg)}
+.sdate{font-weight:700;color:#9b1c4a;letter-spacing:.04em}
+.badge{display:inline-block;margin-left:.5rem;padding:0 .6rem;border-radius:999px;background:#ffe08a;color:#5a3b00;font-family:"Nunito",system-ui,sans-serif;font-size:.8rem;font-weight:600;line-height:1.3rem;vertical-align:middle}
+.stext{margin:0}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;padding:.6rem 0 .4rem}
+.shots button{border:0;background:#fff;padding:.35rem .35rem 1.2rem;box-shadow:0 3px 10px rgba(0,0,0,.28);cursor:zoom-in;transform:rotate(var(--r,0deg))}
+.shots button:focus-visible{outline:3px solid var(--rose)}
+.shots img{display:block;width:100%;height:auto}
+@media (min-width:640px){.sheet.big{grid-column:span 2}}
 @media (prefers-reduced-motion:reduce){.hearts{display:none}.down{animation:none}.gallery figure{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <div class="hearts" id="hearts" aria-hidden="true"></div>
-<div class="band" id="band"></div>
 <header>
   <p class="eyebrow">Gi e Gui</p>
   <h1>Guilherme<br><em>ama</em><br>Giovanna</h1>
@@ -61,6 +73,7 @@ dialog button{font-size:1.6rem;background:var(--card);color:var(--ink);border:0;
 </header>
 <p class="lead" id="fotos">Cada dia com você vira lembrança.</p>
 <main class="gallery" id="gallery"></main>
+<section class="diary" id="diario"><h2>Nosso diário</h2><p class="sub">Um dia de cada vez.</p><div class="sheets" id="sheets"></div></section>
 <footer>Feito com amor ❤️</footer>
 <dialog id="dlg"><form method="dialog"><button aria-label="Fechar">×</button></form><img id="big" alt=""></dialog>
 <script>
@@ -83,17 +96,33 @@ function schedule(){
 const EVENTS={1:"Gui e Gi começam a namorar",3:"Gui conversa com o pai de Gi e ama Gi"};
 const pad=n=>String(n).padStart(2,"0");
 function fmt(i){const d=new Date(2026,11,4+i-1);return pad(d.getDate())+"/"+pad(d.getMonth()+1)+"/"+d.getFullYear()}
+const IMPORTANT={1:"Pedido de namoro"};
+const DAYPHOTOS={1:["p08","p09","p10","p20"]};
+const ALT={p08:"Sorriso largo com um buquê de rosas vermelhas",p09:"Espiando por trás de um buquê de rosas",p10:"Rosas vermelhas e um olhar tímido",p20:"Mãos do casal com anéis sobre as rosas"};
 function buildBands(){
-  const n=dayNumber(),bd=document.getElementById("band");
-  bd.replaceChildren();
+  const n=dayNumber(),box=document.getElementById("sheets");
+  box.replaceChildren();
   for(let i=1;i<=n;i++){
-    const e=document.createElement("span");
-    e.textContent=fmt(i)+": "+(EVENTS[i]||"Gui ama Gi")+" ❤️";
-    bd.appendChild(e);
+    const sh=document.createElement("article");sh.className="sheet";
+    const ph=DAYPHOTOS[i]||[];if(ph.length)sh.classList.add("big");
+    const d=document.createElement("div");d.className="sdate";d.textContent=fmt(i);
+    if(IMPORTANT[i]){const b=document.createElement("span");b.className="badge";b.textContent="★ "+IMPORTANT[i];d.appendChild(b)}
+    sh.appendChild(d);
+    const t=document.createElement("p");t.className="stext";t.textContent=(EVENTS[i]||"Gui ama Gi")+" ❤️";sh.appendChild(t);
+    if(ph.length){
+      const g2=document.createElement("div");g2.className="shots";
+      ph.forEach((f,k)=>{
+        const b=document.createElement("button"),im=document.createElement("img");
+        im.src="photos/"+f+".jpg";im.alt=ALT[f]||"";im.loading="lazy";im.width=825;im.height=1100;
+        b.type="button";b.style.setProperty("--r",(k%2?1.5:-1.5)+"deg");b.setAttribute("aria-label","Ampliar foto");
+        b.onclick=()=>{big.src=im.src;big.alt=im.alt;dlg.showModal()};
+        b.appendChild(im);g2.appendChild(b);
+      });
+      sh.appendChild(g2);
+    }
+    box.appendChild(sh);
   }
 }
-let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(buildBands,250)});
-addEventListener("load",buildBands);
 render();schedule();
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)render()});
 
@@ -105,9 +134,6 @@ const photos=[
   ["p05","O casal fazendo um coração com as mãos"],
   ["p06","Selfie divertida do casal"],
   ["p07","Os dois de cabeça colada"],
-  ["p08","Sorriso largo com um buquê de rosas vermelhas"],
-  ["p09","Espiando por trás de um buquê de rosas"],
-  ["p10","Rosas vermelhas e um olhar tímido"],
   ["p11","O casal numa varanda à noite, com a cidade ao fundo"],
   ["p12","Selfie do casal bem juntinhos"],
   ["p13","Selfie no espelho do elevador, o casal abraçado"],
