@@ -157,9 +157,6 @@ dialog form button{font-size:1.6rem;background:var(--card);color:var(--ink);bord
 @media (prefers-reduced-motion:reduce){.pzheart{display:none}.pz{transition:none}.pzboard.won,#pzDone .polaroid{animation:none}}
 
 .pnote{max-width:520px;margin:.6rem auto;padding:.5rem .9rem;border-radius:14px;background:var(--card);font-size:.9rem;text-align:center;box-shadow:0 3px 10px rgba(214,51,108,.15)}
-.pwho{display:flex;justify-content:center;gap:.5rem;margin:.6rem 0}
-.pwho button{border:2px solid var(--soft);border-radius:999px;padding:.45rem 1rem;background:var(--card);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
-.pwho button.on{border-color:var(--rose);background:var(--rose);color:#fff}.pwho.pulse button{animation:beat 1s 3}
 .room{position:relative;max-width:520px;height:340px;margin:.8rem auto;border-radius:18px;overflow:hidden;box-shadow:0 10px 26px rgba(214,51,108,.28);background:linear-gradient(#ffe3ec 0 62%,#d9a77b 62% 100%)}
 .room::before{content:"";position:absolute;inset:0 0 38% 0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.4) 0 14px,transparent 14px 28px)}
 .room>*{position:absolute}.room .ri{font-size:2.4rem;line-height:1}
@@ -229,9 +226,8 @@ dialog form button{font-size:1.6rem;background:var(--card);color:var(--ink);bord
     <div class="pzbtns"><button type="button" class="pzbtn" id="pzAgain">Jogar de novo</button><button type="button" class="pzbtn ghost" id="pzOther">Escolher outra foto</button></div>
   </div>
 </section>
-<section class="diary" id="v-pet" hidden><a class="back" href="#pastas">← Voltar</a><h2 tabindex="-1">Nosso Pet 🐾</h2><p class="sub">O Dudu é de vocês dois. Cuidem dele com carinho. ♡</p>
+<section class="diary" id="v-pet" hidden><a class="back" href="#pastas">← Voltar</a><h2 tabindex="-1">Nosso Pet 🐾</h2><p class="sub">O Dudu é de vocês dois. Cuidem dele juntinhos, com carinho. ♡</p>
   <div class="pnote" id="pNote" hidden></div>
-  <div class="pwho" id="pwho"><button type="button" data-w="gi">Mamãe Gi</button><button type="button" data-w="gui">Papai Gui</button></div>
   <div class="room" id="room"><span class="ri" id="rDeco"></span><img id="rPhoto" src="photos/dudu.jpg" alt="O Dudu de verdade"><div class="say" id="say"></div><i id="rug"></i><span class="ri" id="rBed"></span><span class="ri" id="rFood">🥣</span><span class="ri" id="rWater">💧</span><span class="ri" id="rToy"></span><canvas id="dudu" width="200" height="230"></canvas></div>
   <p class="pinfo" id="pInfo"></p>
   <div class="pbars"><div class="pb"><span>🍖 Fome</span><div class="pt"><i id="pf"></i></div></div><div class="pb"><span>❤️ Felicidade</span><div class="pt"><i id="ph"></i></div></div><div class="pb"><span>🛁 Higiene</span><div class="pt"><i id="pc"></i></div></div><div class="pb"><span>⚡ Energia</span><div class="pt"><i id="pe"></i></div></div></div>
@@ -514,10 +510,10 @@ $("pzPeek").onclick=()=>{const on=$("pzOv").classList.toggle("on");$("pzPeek").t
 addEventListener("resize",()=>{clearTimeout(pzRT);pzRT=setTimeout(pzLayout,150)});
 // ---- Nosso Pet: Dudu ----
 const PC=PetCore,SP=["....................", "......kkkkkkkk......", "....kkkkkkkkkkkk....", "...kkkkkkwwkkkkkk...", "..kkkkkkwwwwkkkkkk..", "..kkkkkkwwwwkkkkkk..", "..kkkkkwwwwwwkkkkk..", "..kkkkkwwwwwwkkkkk..", "..kkkkwwwwwwwwkkkk..", "..kkkkwwwwwwwwkkkk..", "..kkkk.wwwwww.kkkk..", "..kkk..wwwwww..kkk..", "..kk..wwwwwwww..kk..", ".....wwwwwwwwww.....", ".....gwwwwwwwwg.....", ".....gwwwwwwwwg.....", ".....gwwwwwwwwg.....", ".....gwwwwwwwwg.....", "....gwwwg..gwwwg....", "....gggg....gggg...."],PAL={k:"#2c2730",w:"#fbf6ef",g:"#c9c3cf"};
-const MSG={f:["Mamãe Gi, cadê meu petisco?","Papai Gui, minha barriguinha tá roncando! 🍖","Será que já é hora da ração?"],h:["Estou com saudades dos meus papais!","Hoje eu quero muito carinho.","Papai Gui, vamos brincar?"],c:["Acho que preciso de um banhinho... 🛁","Estou com cheirinho de cachorro, hihi."],e:["Zzz... estou com soninho...","Minha caminha está me chamando 💤"],z:["Zzz...","💤 (sonhando com petiscos)","Zzz... au... zzz..."],ok:["Au au! Amo vocês! 💗","Será que hoje ganho um brinquedinho novo?","Mamãe Gi, você é a melhor!","Papai Gui, vamos brincar?","Meus papais voltaram! 🐾"]};
+const MSG={f:["Meus papais, cadê meu petisco?","Minha barriguinha tá roncando! 🍖","Será que já é hora da ração?"],h:["Estou com saudades dos meus papais!","Hoje eu quero muito carinho.","Vamos brincar, papais?"],c:["Acho que preciso de um banhinho... 🛁","Estou com cheirinho de cachorro, hihi."],e:["Zzz... estou com soninho...","Minha caminha está me chamando 💤"],z:["Zzz...","💤 (sonhando com petiscos)","Zzz... au... zzz..."],ok:["Au au! Amo vocês! 💗","Será que hoje ganho um brinquedinho novo?","Que bom ter vocês dois aqui comigo!","Vamos brincar juntinhos?","Meus papais voltaram! 🐾"]};
 const FX={feed:["🍖","Nham nham! Que gostoso! 🍖","eat"],bath:["🫧","Aaaa, fiquei cheirosinho! 🫧","shake"],play:["🎾","Que divertido! Au au! 🎾","jump"],pet:["💗","Hmmm, que gostoso... 💗","jump"],buy:["✨","Oba! Presente novo! ✨","jump"],use:["✨","Estou lindo, né? 😎","jump"]};
 const cv=document.getElementById("dudu"),cx=cv.getContext("2d");
-let PS=null,PW=localStorage.getItem("dudu_who")||"",POFF=0,PREM=false,pTm=[],pMood="idle",pT=0,pMsgT=0,pTab="shop";
+let PS=null,POFF=0,PREM=false,pTm=[],pMood="idle",pT=0,pMsgT=0,pTab="shop";
 const pnow=()=>Date.now()+POFF,pBy=id=>PC.ITEMS.find(i=>i[0]===id);
 function pSave(){if(!PREM)try{localStorage.setItem("dudu_state",JSON.stringify(PS))}catch(e){}}
 function pSay(t){document.getElementById("say").textContent=t;pMsgT=pnow()+4500}
@@ -532,8 +528,7 @@ function pFx(a,sl){
   for(let i=0;i<6;i++){const e=document.createElement("span");e.className="fx";e.textContent=f[0];e.style.left=(30+Math.random()*40)+"%";e.style.animationDelay=i*.12+"s";room.appendChild(e);setTimeout(()=>e.remove(),2200)}
 }
 async function pDo(a,id){
-  if(!PW){pSay("Quem está cuidando agora? Escolha Mamãe Gi ou Papai Gui 💗");const w=document.getElementById("pwho");w.classList.remove("pulse");void w.offsetWidth;w.classList.add("pulse");return}
-  const q={a,who:PW,id};let r;
+  const q={a,id};let r;
   if(PREM){try{const x=await fetch("/api/pet",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(q)});r=await x.json();if(r.s){PS=r.s;POFF=r.now-Date.now()}}catch(e){pSay("Sem conexão agora. Tente de novo 💗");return}}
   else{r=PC.act(PS,q,pnow());pSave()}
   if(!r.ok){pSay(r.msg||"Algo deu errado, tente de novo 💗");return}
@@ -552,7 +547,6 @@ function pFx0(t){const e=document.createElement("span");e.className="fx";e.textC
 function pUI(){
   const $=id=>document.getElementById(id),n=$("pNote");
   n.hidden=PREM;n.textContent="💾 Modo local: o Dudu ainda não está sincronizado entre os aparelhos (falta conectar o banco de dados).";
-  document.querySelectorAll("#pwho button").forEach(b=>b.classList.toggle("on",b.dataset.w===PW));
   const R=PS.room,it=k=>R[k]&&pBy(R[k]);
   $("rBed").textContent=it("bed")?it("bed")[5]:"";$("rToy").textContent=it("toy")?it("toy")[5]:"";$("rDeco").textContent=it("deco")?it("deco")[5]:"";
   $("rug").style.background=it("rug")?it("rug")[6]:"transparent";
@@ -569,7 +563,7 @@ function pPanel(){
        st<i[4]?'<button disabled>🔒 '+PC.STAGES[i[4]]+"</button>":'<button data-a="buy" data-id="'+i[0]+'"'+(PS.coins<i[3]?" disabled":"")+">Comprar</button>")+"</div>"})})}
   else if(pTab==="ach"){h="<ul>"+PC.ACH.map(a=>'<li class="'+(PS.ach.includes(a[0])?"":"lock")+'">'+a[2]+" <b>"+a[1]+"</b> "+(PS.ach.includes(a[0])?"✅":"🔒")+"</li>").join("")+"</ul>"}
   else{h=PS.log.length?"<ul>"+PS.log.map(l=>{const d=new Date(l.t),f=x=>String(x).padStart(2,"0");
-    return "<li><b>"+f(d.getDate())+"/"+f(d.getMonth()+1)+" "+f(d.getHours())+":"+f(d.getMinutes())+"</b> — "+(l.w==="gi"?"Mamãe Gi ":l.w==="gui"?"Papai Gui ":"")+l.a+"</li>"}).join("")+"</ul>":"<p>Nenhum cuidado registrado ainda. 🐾</p>"}
+    return "<li><b>"+f(d.getDate())+"/"+f(d.getMonth()+1)+" "+f(d.getHours())+":"+f(d.getMinutes())+"</b> — "+l.a+"</li>"}).join("")+"</ul>":"<p>Nenhum cuidado registrado ainda. 🐾</p>"}
   p.innerHTML=h;
 }
 function pDraw(){
@@ -598,7 +592,6 @@ function pVis(){if(!document.hidden)pLoad()}
 document.getElementById("pacts").addEventListener("click",e=>{const b=e.target.closest("button");if(b)pDo(b.dataset.a)});
 document.getElementById("pPanel").addEventListener("click",e=>{const b=e.target.closest("button[data-a]");if(b&&!b.disabled)pDo(b.dataset.a,b.dataset.id)});
 document.getElementById("ptabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b){pTab=b.dataset.t;pPanel()}});
-document.getElementById("pwho").addEventListener("click",e=>{const b=e.target.closest("button");if(b){PW=b.dataset.w;localStorage.setItem("dudu_who",PW);pUI()}});
 const HOME=[...document.querySelectorAll(".home")],VA=document.getElementById("v-album"),VD=document.getElementById("v-diario"),VQ=document.getElementById("v-quebra"),VP=document.getElementById("v-pet");
 function route(first){
   const h=location.hash,v=h==="#album"?"album":h==="#diario"?"diario":h==="#quebra"?"quebra":h==="#pet"?"pet":"home";
